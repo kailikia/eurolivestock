@@ -1,125 +1,83 @@
 (function ($) {
     "use strict";
 
-    // Spinner
-    var spinner = function () {
-        setTimeout(function () {
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
-            }
-        }, 1);
-    };
-    spinner();
+    // Initiate wow.js (scroll animations)
+    if (typeof WOW !== 'undefined') {
+        new WOW().init();
+    }
 
 
-    // Initiate the wowjs
-    new WOW().init();
-
-
-    // Sticky Navbar
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.sticky-top').addClass('shadow-sm').css('top', '0px');
-        } else {
-            $('.sticky-top').removeClass('shadow-sm').css('top', '-100px');
-        }
-    });
-
-
-    // Back to top button
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
+    // Sticky navbar + back to top button
+    $(window).on('scroll', function () {
+        var scrolled = $(this).scrollTop() > 300;
+        $('.sticky-top').toggleClass('shadow-sm', scrolled).css('top', scrolled ? '0px' : '-100px');
+        if (scrolled) {
             $('.back-to-top').fadeIn('slow');
         } else {
             $('.back-to-top').fadeOut('slow');
         }
     });
-    $('.back-to-top').click(function () {
-        $('html, body').animate({ scrollTop: 0 }, 1500, 'easeInOutExpo');
+    $('.back-to-top').on('click', function () {
+        $('html, body').animate({ scrollTop: 0 }, 800);
         return false;
     });
 
 
-    // Facts counter
-    $('[data-toggle="counter-up"]').counterUp({
-        delay: 10,
-        time: 2000
-    });
-
-
-    // Portfolio isotope and filter
-    var portfolioIsotope = $('.portfolio-container').isotope({
-        itemSelector: '.portfolio-item',
-        layoutMode: 'fitRows'
-    });
-    $('#portfolio-flters li').on('click', function () {
-        $("#portfolio-flters li").removeClass('active');
-        $(this).addClass('active');
-
-        portfolioIsotope.isotope({ filter: $(this).data('filter') });
-    });
-
-
-    // Testimonials carousel
-    $(".testimonial-carousel").owlCarousel({
-        autoplay: true,
-        smartSpeed: 1000,
-        items: 1,
-        dots: false,
-        loop: true,
-        nav: true,
-        navText: [
-            '<i class="bi bi-chevron-left"></i>',
-            '<i class="bi bi-chevron-right"></i>'
-        ]
-    });
-
+    // Portfolio isotope (home page only)
+    if ($.fn.isotope && $('.portfolio-container').length) {
+        $('.portfolio-container').isotope({
+            itemSelector: '.portfolio-item',
+            layoutMode: 'fitRows'
+        });
+    }
 
 })(jQuery);
 
-const form = document.getElementById('form');
-const submitBtn = form.querySelector('button[type="submit"]');
 
-form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+// Contact / quote form (Web3Forms). Only runs on pages that have the form.
+(function () {
+    var form = document.getElementById('form');
+    if (!form) return;
 
-    const formData = new FormData(form);
-    formData.append("access_key", "48e65c16-4325-48c7-b5c5-2891a66d3361");
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var status = form.querySelector('.form-status');
 
-    const originalText = submitBtn.textContent;
-
-    submitBtn.textContent = "Sending...";
-    submitBtn.disabled = true;
-
-    try {
-        const response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            body: formData
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            alert("Success! Your message has been sent.");
-            form.reset();
-        } else {
-            alert("Error: " + data.message);
-        }
-
-    } catch (error) {
-        alert("Something went wrong. Please try again.");
-    } finally {
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
+    function showStatus(message, ok) {
+        if (!status) return;
+        status.textContent = message;
+        status.className = 'form-status mt-3 text-center fw-semibold ' + (ok ? 'text-success' : 'text-danger');
     }
-});
 
-// Load YouTube API
-var tag = document.createElement('script');
-tag.src = "https://www.youtube.com/iframe_api";
-document.body.appendChild(tag);
-var player;
-function onYouTubeIframeAPIReady() { player = new YT.Player('ytplayer'); }
-function unmuteVideo() {
-    if (player) { player.unMute(); }
-}
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        var formData = new FormData(form);
+        formData.append("subject", "New enquiry from eurolivestockproducts.com");
+        formData.append("from_name", "EuroLivestock Website");
+
+        var originalText = submitBtn.textContent;
+        submitBtn.textContent = "Sending...";
+        submitBtn.disabled = true;
+        showStatus('', true);
+
+        try {
+            var response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData
+            });
+            var data = await response.json();
+
+            if (response.ok) {
+                showStatus("Thank you! Your message has been sent. We will get back to you shortly.", true);
+                form.reset();
+            } else {
+                showStatus("Error: " + (data.message || "Message could not be sent."), false);
+            }
+        } catch (error) {
+            showStatus("Something went wrong. Please try again or contact us on WhatsApp.", false);
+        } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+})();

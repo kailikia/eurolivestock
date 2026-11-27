@@ -1,10 +1,26 @@
 /********** Template CSS **********/
 :root {
-    --primary: #348E38;
+    --primary: #2E7D32;
     --secondary: #525368;
     --light: #E8F5E9;
     /* --light: #0000FF; */
     /* --dark: #0F4229; */
+}
+
+/* Keep <picture> wrappers from adding inline gaps around images */
+picture {
+    display: contents;
+}
+
+/* Images carry width/height attributes (to prevent layout shift); keep their
+   aspect ratio when CSS changes the width (e.g. .w-100) */
+img[width][height] {
+    height: auto;
+}
+
+/* Contact / quote form result message */
+.form-status:empty {
+    display: none;
 }
 
 .back-to-top {
@@ -161,7 +177,7 @@ h6,
 .navbar .dropdown-toggle::after {
     border: none;
     content: "\f107";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     vertical-align: middle;
     margin-left: 8px;
@@ -537,7 +553,7 @@ h6,
 .footer .btn.btn-link::before {
     position: relative;
     content: "\f105";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     margin-right: 10px;
 }

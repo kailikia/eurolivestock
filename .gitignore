@@ -1,0 +1,10 @@
+# Local backups and archives - never commit or upload to public_html
+backup
+eurolivestock.zip
+*.zip
+eurolivestock/
+test/
+
+# Server-managed folders
+cgi-bin/
+.well-known/

@@ -28,7 +28,7 @@ ErrorDocument 404 /404.html
   # http -> https and www -> bare domain (single 301 hop)
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
-  RewriteRule ^ https://eurolivestockproducts.com%{REQUEST_URI} [L,R=301]
+  RewriteRule ^ https://eurolivestock.com%{REQUEST_URI} [L,R=301]
 
   # /index.html -> /  (only when requested directly, avoids loops)
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]

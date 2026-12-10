@@ -12,6 +12,8 @@
     <!-- Root-relative paths so this page works at any URL depth -->
     <link rel="icon" href="/img/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,11 +25,15 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Navbar Start -->
     <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-3 px-lg-5">
         <a href="/" class="navbar-brand d-flex align-items-center">
-            <img src="/img/eurologo.webp" alt="EuroLivestock Products logo" width="53" height="49" style="border-radius: 10px; margin-right: 10px;">
+            <picture>
+                <source srcset="/img/eurologo.webp" type="image/webp">
+                <img src="/img/eurologo.png" alt="EuroLivestock Products logo" width="49" height="50" style="margin-right: 10px;">
+            </picture>
             <span class="h2 text-primary m-0 fs-4">EuroLivestock Products</span>
         </a>
 
@@ -48,7 +54,7 @@
     <!-- Navbar End -->
 
     <!-- 404 Start -->
-    <main class="container-xxl py-5">
+    <main id="main-content" class="container-xxl py-5">
         <div class="container text-center py-5">
             <div class="row justify-content-center">
                 <div class="col-lg-6">
@@ -74,7 +80,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    &copy; <a class="border-bottom" href="/">EuroLivestock Products</a>, All Rights Reserved.
+                    &copy; 2026 <a class="border-bottom" href="/">EuroLivestock Products Ltd</a>, All Rights Reserved.
                 </div>
                 <div class="col-md-6 text-center text-md-end">
                     Designed by <a class="border-bottom" href="https://techcamp.co.ke/" target="_blank" rel="noopener">TechCamp Kenya</a>

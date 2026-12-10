@@ -1,6 +1,6 @@
 # EuroLivestock Products website – review, fixes & suggestions
 
-_Review date: 27 Nov 2026 · Site: https://eurolivestockproducts.com_
+_Review date: 27 Nov 2026 · Site: https://eurolivestock.com_
 
 This file lists what was changed in this pass, and what is still open for the client or the next round of work.
 (`.htaccess` blocks public access to `*.md` files, so this file is not served on the live site.)
@@ -31,7 +31,7 @@ This file lists what was changed in this pass, and what is still open for the cl
 ## 2. SEO improvements
 
 - **Unique titles and meta descriptions** on every page. Products and Services had the same title as the home page. Removed `meta keywords` (Google ignores it).
-- **Canonical URLs** on every page. The home page is `https://eurolivestockproducts.com/`.
+- **Canonical URLs** on every page. The home page is `https://eurolivestock.com/`.
 - **Open Graph and Twitter Card tags** on every page, so links shared on WhatsApp, Facebook and LinkedIn show a title, description and image.
 - **One `<h1>` per page**, with headings in order (h1 → h2 → h3). The home page used to have four `h1`s. The hero text is now the `h1`: "Farm Cleaning & Disinfection — Leave It to Us". The navbar brand is no longer a heading.
 - **Descriptive `alt` text** on every content image (it was `"Image"`, `"..."` or empty). Decorative icons use `alt=""`.
@@ -94,11 +94,11 @@ This file lists what was changed in this pass, and what is still open for the cl
 
 **After deploying**
 4. Run **PageSpeed Insights** on each live URL (mobile and desktop) and record the scores here.
-5. **Google Search Console**: verify the domain, submit `https://eurolivestockproducts.com/sitemap.xml`, and request indexing of the 5 pages. Use the "Removals" tool for the old template pages if they still show in results.
+5. **Google Search Console**: verify the domain, submit `https://eurolivestock.com/sitemap.xml`, and request indexing of the 5 pages. Use the "Removals" tool for the old template pages if they still show in results.
 6. **Google Business Profile**: claim or verify "Eurolivestock Products Ltd" at the Mlolongo address, with the same name, address and phone as the website. This is the biggest local-SEO win for searches like "farm disinfectants Nairobi".
-7. Check `.htaccess` on the server: `curl -I http://www.eurolivestockproducts.com/` should return a single 301 to `https://eurolivestockproducts.com/`. Also confirm `/backup` and `/eurolivestock.zip` return 403.
+7. Check `.htaccess` on the server: `curl -I http://www.eurolivestock.com/` should return a single 301 to `https://eurolivestock.com/`. Also confirm `/backup` and `/eurolivestock.zip` return 403.
 8. **Do not upload** `backup` (563 MB), `eurolivestock.zip` or the `eurolivestock/` folder to `public_html`. If they are already on the server, delete them there. Anyone who guesses the URL can download a site backup.
-9. In the Web3Forms dashboard, restrict the access key to `eurolivestockproducts.com` and consider turning on hCaptcha.
+9. In the Web3Forms dashboard, restrict the access key to `eurolivestock.com` and consider turning on hCaptcha.
 
 **Content & growth (long-term SEO)**
 10. **One page per product** (Hydrosan, Pharmguard, Biogen, Electrovite, Paragon Plus, Triconozol…). Include a description, uses, dilution rates, pack sizes, a datasheet/MSDS download and `Product` schema. This is the single biggest SEO opportunity: people search for product names.

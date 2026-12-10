@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /cgi-bin/
 
-Sitemap: https://eurolivestockproducts.com/sitemap.xml
+Sitemap: https://eurolivestock.com/sitemap.xml
